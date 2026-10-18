@@ -16,3 +16,7 @@ AUTHOR_FEED_ATOM = None
 AUTHOR_FEED_RSS = None
 
 DELETE_OUTPUT_DIRECTORY = True
+
+# Don't publish drafts: Pelican would otherwise write them to /drafts/, reachable by URL.
+DRAFT_SAVE_AS = ''
+DRAFT_PAGE_SAVE_AS = ''

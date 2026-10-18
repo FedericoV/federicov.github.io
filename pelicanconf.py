@@ -21,14 +21,15 @@ AUTHOR_FEED_ATOM = None
 AUTHOR_FEED_RSS = None
 
 # Paths:
-STATIC_PATHS = ['images', 'pdfs', 'extra']
+# 'negev' is a standalone JS app, copied verbatim (not parsed as posts/pages).
+STATIC_PATHS = ['images', 'pdfs', 'extra', 'negev']
 EXTRA_PATH_METADATA = {
     'extra/custom.css': {'path': 'custom.css'},
 }
 CUSTOM_CSS = 'custom.css'
 PAGE_PATHS = ['pages']
-PAGE_EXCLUDES = ['widgets', 'templates', '.ipynb_checkpoints']
-ARTICLE_EXCLUDES = ['widgets', 'templates', '.ipynb_checkpoints']
+PAGE_EXCLUDES = ['widgets', 'templates', '.ipynb_checkpoints', 'negev']
+ARTICLE_EXCLUDES = ['widgets', 'templates', '.ipynb_checkpoints', 'negev']
 
 # Rendered from content/templates/ into the site root, so it stays in sync
 # with the posts instead of being hand-maintained.
