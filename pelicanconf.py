@@ -21,15 +21,15 @@ AUTHOR_FEED_ATOM = None
 AUTHOR_FEED_RSS = None
 
 # Paths:
-# 'negev' and 'seattle-judges' are standalone pages, copied verbatim (not parsed as posts/pages).
-STATIC_PATHS = ['images', 'pdfs', 'extra', 'negev', 'seattle-judges']
+# 'negev', 'seattle-judges' and 'seattle-pay' are standalone pages, copied verbatim (not parsed as posts/pages).
+STATIC_PATHS = ['images', 'pdfs', 'extra', 'negev', 'seattle-judges', 'seattle-pay']
 EXTRA_PATH_METADATA = {
     'extra/custom.css': {'path': 'custom.css'},
 }
 CUSTOM_CSS = 'custom.css'
 PAGE_PATHS = ['pages']
-PAGE_EXCLUDES = ['widgets', 'templates', '.ipynb_checkpoints', 'negev', 'seattle-judges']
-ARTICLE_EXCLUDES = ['widgets', 'templates', '.ipynb_checkpoints', 'negev', 'seattle-judges']
+PAGE_EXCLUDES = ['widgets', 'templates', '.ipynb_checkpoints', 'negev', 'seattle-judges', 'seattle-pay']
+ARTICLE_EXCLUDES = ['widgets', 'templates', '.ipynb_checkpoints', 'negev', 'seattle-judges', 'seattle-pay']
 
 # Rendered from content/templates/ into the site root, so it stays in sync
 # with the posts instead of being hand-maintained.
