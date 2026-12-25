@@ -34,11 +34,12 @@ const later = (fn, ms) => timers.push(setTimeout(fn, T(ms)));
 
 function go(screen) {
   timers.forEach(clearTimeout); timers = [];
+  if (!Object.hasOwn(SCREENS, screen)) screen = 'landing'; // may come from ?start=
   S.screen = screen; save();
   $app.style.paddingBottom = '';
   $overlay.innerHTML = '';
   document.getElementById('frame').classList.toggle('paperbg', screen === 'facts');
-  (SCREENS[screen] || SCREENS.landing)();
+  SCREENS[screen]();
   window.scrollTo(0, 0);
 }
 
@@ -276,7 +277,7 @@ const QUIZ = [
     why: 'Half the time +$90.91, half the time −$100. Average: −$4.55.' },
 ];
 SCREENS.tos = () => {
-  const i = S.quizStep, item = QUIZ[i];
+  const i = QUIZ[S.quizStep] ? Number(S.quizStep) : 0, item = QUIZ[i];
   $app.innerHTML = `<div class="topbar">${logo}</div>
     <h2>Terms of Service</h2>
     <div class="card muted" style="font-size:13px;line-height:1.5">Summary: the odds are set so that, on average, you lose.
@@ -414,7 +415,7 @@ SCREENS.lobby = () => {
     <div class="row" style="flex-wrap:wrap;gap:6px">
       <span class="chip pink">🔥 Donor streak: 81 weeks</span>
       <span class="chip gold">🥈 Silver Donor · ${money(Math.max(0, 2000 + L.net))} more to Platinum Whale</span>
-      ${S.wins ? `<span class="chip" style="color:var(--green)">🏆 Real wins: ${S.wins} (${money(S.donated)} to GiveWell)</span>` : ''}
+      ${S.wins ? `<span class="chip" style="color:var(--green)">🏆 Real wins: ${Number(S.wins)} (${money(S.donated)} to GiveWell)</span>` : ''}
     </div>
     <p class="tiny muted" style="margin:8px 0 0">Hi ${esc(S.user.name)}. Lifetime net: <b style="color:var(--red)">${signedMoney(L.net, 0)}</b> (demo history)</p>
     ${GAMES.map(gameHTML).join('')}
@@ -465,10 +466,10 @@ function renderSlip() {
   el.innerHTML = `<div class="slip">
     <div class="row" style="justify-content:space-between;align-items:center"><b>Bet slip · ${S.slip.length} ${S.slip.length > 1 ? 'legs (parlay)' : 'leg'}</b>
       <button class="btn small ghost" id="clear">Clear</button></div>
-    <div class="legs">${S.slip.map((l, i) => `<div class="leg"><span>${l.label} <span class="muted">${fmtAmerican(l.odds)} · ${l.game}</span></span><button data-i="${i}">✕</button></div>`).join('')}</div>
+    <div class="legs">${S.slip.map((l, i) => `<div class="leg"><span>${esc(l.label)} <span class="muted">${esc(fmtAmerican(l.odds))} · ${esc(l.game)}</span></span><button data-i="${i}">✕</button></div>`).join('')}</div>
     <div class="drain">Chance to win: ${chain.map((p, i) => (i === chain.length - 1 ? `<b>${pct(p)}</b>` : pct(p, 0))).join(' → ')}
       ${S.slip.length > 1 ? `<br>House edge: ${pct(st.houseEdge)} and growing with every leg` : ''}</div>
-    <div class="stake"><label style="margin:0">Stake $</label><input type="number" id="stake" min="1" value="${S.stake}">
+    <div class="stake"><label style="margin:0">Stake $</label><input type="number" id="stake" min="1" value="${Number(S.stake)}">
       <span class="muted tiny">= ${(S.stake / S.user.wage).toFixed(1)} h of work · pays ${money(st.payout, 2)}</span></div>
     <button class="btn primary" id="review">Review Bet Facts →</button>
     <button class="btn iwin" id="iwin" style="margin-top:8px">🏆 I win: give ${money(S.stake)} to GiveWell instead</button></div>`;
@@ -583,7 +584,7 @@ SCREENS.givewell = () => {
         <p class="muted" style="font-size:13px;margin:12px 0 0">GiveWell estimates its top charities have typically saved a life for about
         $3,000–$5,500. ${money(g.amount)} is roughly ${pct(g.amount / 5500, 0)}–${pct(g.amount / 3000, 0)} of one.</p>
       </div>
-      <p class="muted tiny" style="margin-top:12px">Lifetime wins: ${S.wins || 1} · Total given (pretend): ${money(S.donated || g.amount)}</p>
+      <p class="muted tiny" style="margin-top:12px">Lifetime wins: ${Number(S.wins) || 1} · Total given (pretend): ${money(S.donated || g.amount)}</p>
       <div class="stack" style="margin-top:16px">
         <a class="btn green" href="${GIVEWELL_URL}" target="_blank" rel="noopener" style="display:block;text-decoration:none">Do it for real at GiveWell ↗</a>
         <button class="btn ghost" data-go="lobby">Back to the sportsbook</button>
