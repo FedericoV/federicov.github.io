@@ -9,6 +9,9 @@ const SRC_ORDER = ['il', 'nj', 'nv', 'lotto', 'tbill', 'sp', 'nber', 'hlp', 'pop
 const cite = (key) => `<sup>${SRC_ORDER.indexOf(key) + 1}</sup>`;
 const sum = (xs, f) => xs.reduce((a, x) => a + f(x), 0);
 
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// Plain text: escape before putting it in HTML.
 export function slipTitle(legs) {
   if (legs.length === 1) return `${legs[0].label} ${fmtAmerican(legs[0].odds)}`;
   return `${legs.length}-leg parlay`;
@@ -42,7 +45,7 @@ export function factsHTML({ legs, stake, history, wage }) {
   return `
   <div class="facts">
     <h1>Bet Facts</h1>
-    <div class="sub">${slipTitle(legs)} · Stake <b class="num">${money(stake, 2)}</b> · Pays <b class="num">${money(s.payout, 2)}</b> if it wins</div>
+    <div class="sub">${esc(slipTitle(legs))} · Stake <b class="num">${money(stake, 2)}</b> · Pays <b class="num">${money(s.payout, 2)}</b> if it wins</div>
 
     <section>
       <h3>Chance this bet wins</h3>
@@ -123,7 +126,7 @@ export function factsHTML({ legs, stake, history, wage }) {
 }
 
 function compareHTML(evPct, legs) {
-  const rows = REFERENCE.map((r) => ({ ...r })).concat([{ name: `This bet (${slipTitle(legs)})`, ret: evPct, unit: 'per bet', you: true }]);
+  const rows = REFERENCE.map((r) => ({ ...r })).concat([{ name: `This bet (${esc(slipTitle(legs))})`, ret: evPct, unit: 'per bet', you: true }]);
   rows.sort((a, b) => a.ret - b.ret);
   const lo = -0.4, hi = 0.1; // zero sits at 80%
   const x = (v) => ((Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo)) * 100;
