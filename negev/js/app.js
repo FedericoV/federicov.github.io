@@ -34,7 +34,7 @@ const later = (fn, ms) => timers.push(setTimeout(fn, T(ms)));
 
 function go(screen) {
   timers.forEach(clearTimeout); timers = [];
-  if (!Object.hasOwn(SCREENS, screen)) screen = 'landing'; // may come from ?start=
+  screen = Object.keys(SCREENS).find((k) => k === screen) ?? 'landing'; // may come from ?start=
   S.screen = screen; save();
   $app.style.paddingBottom = '';
   $overlay.innerHTML = '';
